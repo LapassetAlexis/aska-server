@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  aska:
+    container_name: aska
+    image: dyokrion/aska-server
+    network_mode: bridge
+    environment:
+      - TZ=Europe/Paris
+      - PASSWORD=change_me
+      - SERVER_NAME=Aska docker by Luxusburg
+      - KEEP_WORLD_ALIVE=false
+      - STEAM_TOKEN=VotreSteamGSLT   # Obligatoire pour apparaître dans la liste Steam
+    volumes:
+      - './server:/home/aska/server_files:rw'
+    ports:
+      - '27016:27016/udp'   # Port de jeu personnalisé si nécessaire
+      - '27015:27015/udp'   # Port Steam Query
+    restart: unless-stopped
